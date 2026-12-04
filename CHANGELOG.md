@@ -3,9 +3,14 @@
 All notable changes to this skill. Format follows [Keep a Changelog](https://keepachangelog.com);
 this project uses date-based, human-readable entries.
 
-## [Unreleased] — 2026-10-15
+## [0.7.0] — 2026-12-04
 
 ### Added (2026-12-01)
+- `SKILL.md`, five sections new to the published skill: design-checklist step 11 (what the model
+  adds to a stage, and which stage consumes its output); "When a defect shows up later"
+  (map a defect to a named stage before patching); "Running agents in parallel" (disjoint writes);
+  the summary-from-notes reviewer (attribution checked by a cold reader); "A long agent's work
+  must live on disk".
 - `references/patterns.md` C19, staged rollout with a stop rule per stage, with its index rows in
   `SKILL.md` and `README.md`.
 - `references/evaluating-on-a-dataset.md`, dataset-level evaluation (reference sets, metrics,
@@ -21,8 +26,11 @@ this project uses date-based, human-readable entries.
   ones.
 
 ### Changed (2026-12-01)
+- Three Python scripts are executable and the lint errors that failed CI are fixed (ruff,
+  no behaviour change).
 - Legend in `references/patterns.md` and `README.md`: labels `[reasoned]`, `[research]`, `[math]`,
-  `[industry]` added to the list of labels.
+  `[industry]` and `[third-party]` added to the legend (five new labels; `[verified-doc]`,
+  `[idiomatic]` and `[house]` were already there).
 - `README.md`: "Patterns (C1–C19)", table rows C13 to C19. `agents/architecture-reviewer.md`:
   pattern range C1–C19.
 - C9: path properties are checked only when they are themselves requirements; the outcome stays

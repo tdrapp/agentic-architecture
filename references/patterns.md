@@ -298,7 +298,7 @@ LLM-as-a-judge guide `[industry]`. A model judge inside a product is calibrated 
 name the positive class, compute TPR and TNR along held-out expert labels (never along the judge's
 own verdicts), develop on a dev slice, freeze it, run it once on held-out cases, and report
 judge-human agreement beside human-human. Raw agreement hides an always-pass judge: at 5% failures
-it agrees 95% with TNR 0. This covers judges inside a product; `eval-loop` keeps artefact grading.
+it agrees 95% with TNR 0. This covers judges inside a product; a separate per-artefact grading loop keeps artefact grading.
 
 ---
 
@@ -668,7 +668,7 @@ the field.
 /skills, read 2026-09-11. `[verified-doc]` OpenAI Agents SDK (`openai-agents-python`, main).
 `[third-party]` Google ADK, LangGraph/deepagents, Microsoft Agent Framework.
 
-**Model tier (2026-09-17, `[house]`, a house convention).** A subagent never inherits the orchestrator's model by default: Fable decides and orchestrates, Opus executes. Resolution order `[verified-doc]` (code.claude.com/docs/en/sub-agents, opened 2026-09-17): per-invocation `model` > frontmatter `model` (`inherit` = main model) > `CLAUDE_CODE_SUBAGENT_MODEL` > main model — the env var is the deterministic twin; before CLI 2.1.251 it overrides everything, including the per-invocation parameter.
+**Model tier (2026-09-17, `[house]`, a house convention).** House rule: always set the subagent's model explicitly, because by default it falls back to the main model. The orchestrator decides and orchestrates on the strongest model, workers execute on the one named in the call. Resolution order `[verified-doc]` (code.claude.com/docs/en/sub-agents, opened 2026-09-17): per-invocation `model` > frontmatter `model` (`inherit` = main model) > `CLAUDE_CODE_SUBAGENT_MODEL` > main model — the env var is the deterministic twin; before CLI 2.1.251 it overrides everything, including the per-invocation parameter.
 
 ---
 
