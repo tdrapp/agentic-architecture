@@ -93,6 +93,44 @@
       ],
       "page_sha256": "e9efed80bebe90aaaf73471df5850ad30843ee6e1ba21faac55d28c9ccbd4bfb",
       "last_checked": "2026-07-01T16:31:29+00:00"
+    },
+    {
+      "name": "Anthropic — mitigate jailbreaks and prompt injections",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "vendor": "anthropic",
+      "tracked_claims": [
+        "put untrusted content only in tool results",
+        "never in system prompts or plain user text blocks"
+      ],
+      "page_sha256": null,
+      "last_checked": null,
+      "_note": "Added 2026-12-01 for C12 (untrusted text placement). Claims confirmed present in the tag-stripped page text on 2026-12-01; hash not pinned yet (run the check, then --update)."
+    },
+    {
+      "name": "Anthropic — Managed Agents overview",
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+      "vendor": "anthropic",
+      "tracked_claims": [
+        "beta header on all requests",
+        "not currently eligible for zero data retention",
+        "the exception for zero data retention is self-hosted claude managed agents"
+      ],
+      "page_sha256": null,
+      "last_checked": null,
+      "_note": "Added 2026-12-01 for SDK packaging (Managed Agents beta, no zero data retention except self-hosted). Claims confirmed present on 2026-12-01; hash not pinned yet."
+    },
+    {
+      "name": "OpenAI — Agents SDK tracing",
+      "url": "https://openai.github.io/openai-agents-python/tracing/",
+      "vendor": "openai",
+      "tracked_claims": [
+        "tracing is enabled by default",
+        "stores the inputs/outputs of function calls",
+        "trace_include_sensitive_data"
+      ],
+      "page_sha256": null,
+      "last_checked": null,
+      "_note": "Added 2026-12-01 for openai-crosscheck.md (default traces capture inputs and outputs). Claims confirmed present on 2026-12-01; hash not pinned yet."
     }
   ]
 }

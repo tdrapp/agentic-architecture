@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples" / "minimal_agent"))
 
-import run as ref  # noqa: E402
+import run as ref
 
 
 def test_clean_case_ships():
