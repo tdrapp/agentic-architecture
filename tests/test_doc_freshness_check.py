@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-import doc_freshness_check as dfc  # noqa: E402
+import doc_freshness_check as dfc
 
 
 def _write_sources(tmp_path: Path, sources: list[dict]) -> Path:

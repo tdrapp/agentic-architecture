@@ -9,11 +9,11 @@ Grounded in primary Anthropic + OpenAI docs; extracted from a real multi-subagen
 
 ## Why
 - **Dual-vendor, not vibes** — separates the durable core (where Anthropic & OpenAI agree) from design choices you make consciously.
-- **Labelled certainty** — every claim tagged `[verified-doc]` / `[idiomatic]` / `[house]`. No house convention dressed as vendor doctrine.
+- **Labelled certainty** — every claim tagged `[verified-doc]` / `[idiomatic]` / `[house]` / `[reasoned]` / `[research]` / `[math]` / `[industry]` / `[third-party]`. No house convention dressed as vendor doctrine.
 - **Self-challenging, not frozen** — `doc_freshness_check.py` re-checks the cited docs on demand; weekly CI opens an issue on drift.
 - **Shown, not told** — a runnable reference agent + a real eval loop + tests, not just prose.
 
-## Patterns (C1–C12)
+## Patterns (C1–C19)
 `references/patterns.md` — each: *what / why it transfers / grounding (labelled) / how*.
 
 | # | Pattern | # | Pattern |
@@ -24,8 +24,12 @@ Grounded in primary Anthropic + OpenAI docs; extracted from a real multi-subagen
 | C4 | Honest tools (quality flag, no-invention) | C10 | Structured subagent outputs |
 | C5 | Encode discipline as files | C11 | Memory: filesystem vs Memory-tool API |
 | C6 | Layered persistence | C12 | Layered guardrails + human-in-the-loop |
+| C13 | Checkpointed incremental processing | C14 | Session-as-model eval harness |
+| C15 | Identity claims grounded, never recalled | C16 | Bounded output contract |
+| C17 | What a subagent inherits | C18 | Per-conversation state in an agent server |
+| C19 | Staged rollout with a stop rule per stage | | |
 
-Cross-vendor map: `references/openai-crosscheck.md`. Authoring/packaging: `references/authoring-and-packaging.md`.
+Cross-vendor map: `references/openai-crosscheck.md`. Authoring/packaging: `references/authoring-and-packaging.md`. Dataset-level evaluation (reference sets, sizing, product judges): `references/evaluating-on-a-dataset.md`.
 
 ## Run
 ```bash
@@ -38,7 +42,7 @@ uv run --with pytest python -m pytest tests/ -q   # 15 tests, no network
 ## Structure
 ```
 SKILL.md                          the skill: taxonomy · checklist · catalog · scope
-references/   patterns.md · openai-crosscheck.md · authoring-and-packaging.md
+references/   patterns.md · openai-crosscheck.md · authoring-and-packaging.md · evaluating-on-a-dataset.md
 scripts/      doc_freshness_check.py · sources.json      (zero-dep drift tool)
 examples/     minimal_agent/run.py · reference-agent-design.md
 evals/        run_evals.py · tasks.json · tasks/design-judgment.md

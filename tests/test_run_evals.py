@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals"))
 
-import run_evals as ev  # noqa: E402
+import run_evals as ev
 
 TASKS = Path(__file__).resolve().parents[1] / "evals" / "tasks.json"
 

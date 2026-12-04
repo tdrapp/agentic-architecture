@@ -14,8 +14,8 @@ Run:  python examples/minimal_agent/run.py
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
-from typing import Callable
 
 # --- structured worker output (C10): every worker returns the same typed schema, with a quality flag (C4)
 
