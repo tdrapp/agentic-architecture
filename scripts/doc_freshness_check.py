@@ -41,14 +41,14 @@ _WS_RE = re.compile(r"\s+")
 
 
 def _now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()  # noqa: UP017
 
 
 def fetch(url: str) -> tuple[str | None, str | None]:
     """GET a URL. Return (text, None) on success or (None, reason) on failure. Never raises."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT_S) as resp:  # noqa: S310 (https docs only)
+        with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT_S) as resp:
             charset = resp.headers.get_content_charset() or "utf-8"
             return resp.read().decode(charset, errors="replace"), None
     except urllib.error.HTTPError as exc:
@@ -122,9 +122,7 @@ def run_check(path: Path) -> dict[str, Any]:
     reports = [check_source(s) for s in sources]
 
     reachable = [r for r in reports if r["status"] != "unreachable"]
-    if not sources:
-        data_quality = "unavailable"
-    elif not reachable:
+    if not sources or not reachable:
         data_quality = "unavailable"
     elif len(reachable) < len(sources):
         data_quality = "partial"

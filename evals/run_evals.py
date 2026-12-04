@@ -17,8 +17,8 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 TASKS = Path(__file__).with_name("tasks.json")
 
