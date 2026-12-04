@@ -50,4 +50,4 @@ Return, in order of severity:
 - **Verdict** — one line: `SHIP` / `SHIP WITH THE FIXES ABOVE` / `OVER-ENGINEERED, SIMPLIFY FIRST`.
 
 Argue the other side. If you cannot find a reason to cut something, say so explicitly — but look hard
-first. Cite the pattern id (C1–C12) for each finding so the author can read the rationale.
+first. Cite the pattern id (C1–C19) for each finding so the author can read the rationale.

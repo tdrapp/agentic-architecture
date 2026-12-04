@@ -1,6 +1,6 @@
 # Contributing
 
-This skill values *earned* patterns over opinions. A pattern is added only when it carries evidence.
+This skill values *earned* patterns over opinions. A pattern is added with its evidence, or marked as reasoned and not yet validated on a delivered system.
 
 ## Proposing a pattern
 Open a PR that adds or amends a pattern in `references/patterns.md` (or a cross-check in
@@ -13,6 +13,11 @@ Open a PR that adds or amends a pattern in `references/patterns.md` (or a cross-
     `scripts/sources.json` so `doc_freshness_check.py` tracks it).
   - `[idiomatic]` — consistent with published guidance; say which.
   - `[house]` — validated in a real project; describe the incident/result that earned it.
+  - `[reasoned]` — derived by argument, not yet validated on a delivered system; say so.
+  - `[research]` — a published study or standard; cite it.
+  - `[math]` — a result anyone can recompute; show the calculation.
+  - `[industry]` — a company or practitioner publication, not peer-reviewed.
+  - `[third-party]` — a framework or tool outside Anthropic and OpenAI; name it.
 - **Implementation note** — how to apply it, and how to test it.
 
 Never label a `[house]` convention as vendor doctrine.
